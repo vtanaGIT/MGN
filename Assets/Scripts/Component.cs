@@ -22,7 +22,7 @@ public class Component : MonoBehaviour
         if (a)
         {
             GameObject o = Instantiate(Resources.Load<GameObject>(name), transform.position, transform.rotation);
-            o.GetComponent<Drag2D>().startPosition = GetComponent<Drag2D>().startPosition;
+            o.GetComponent<Drag2D>().startPosition = o2.GetComponent<Drag2D>().startPosition;
             Destroy(o2);
             Destroy(this.gameObject);
         }

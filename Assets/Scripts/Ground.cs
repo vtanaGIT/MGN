@@ -1,6 +1,7 @@
 using UnityEngine;
 
-public class Slot : MonoBehaviour
+public class Ground : MonoBehaviour
 {
     public bool isOccupied = false;
+    public string type;
 }

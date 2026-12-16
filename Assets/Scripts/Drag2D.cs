@@ -8,15 +8,30 @@ public class Drag2D : MonoBehaviour
     private Vector3 offset;
     private Camera mainCamera;
     public Vector3 startPosition;
-    [SerializeField] private bool onPlace = true;
-    [SerializeField] private bool isDragging = false;
-    [SerializeField] private List<Collider2D> targetSlots = new List<Collider2D>();
+    public bool onPlace = true;
+    private bool isDragging = false;
+    private List<Collider2D> targetSlots = new List<Collider2D>();
     private bool canCombine = false;
-    private GameObject combineTarget = null;
+    public GameObject combineTarget = null;
+    public string[] groundTypes;
+    public ParticleSystem plusOneParticles;
+
+    public float RateTime;
+    private float t;
+    public void AddCoin()
+    {
+        plusOneParticles.transform.position = transform.position;
+        plusOneParticles.Emit(1);
+    }
     void Awake()
     {
+        t = RateTime;
         mainCamera = Camera.main;
         startPosition = transform.position;
+        if(combineTarget != null)
+        {
+            startPosition = combineTarget.transform.position;
+        }
     }
 
     private void OnMouseDown()
@@ -52,6 +67,12 @@ public class Drag2D : MonoBehaviour
     }
     void Update()
     {
+        t-= Time.deltaTime;
+        if (t < 0)
+        {
+            t = RateTime;
+            AddCoin();
+        }
         if(transform.position != startPosition)
         {
             onPlace = false;
@@ -68,10 +89,18 @@ public class Drag2D : MonoBehaviour
     }
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Slot")&&other.gameObject.GetComponent<Slot>().isOccupied == false)
+        if (other.CompareTag("Slot")&&other.gameObject.GetComponent<Ground>().isOccupied == false)
         {
-            targetSlots.Add(other);
-            other.gameObject.GetComponent<Slot>().isOccupied = true;
+            string s1 = other.gameObject.GetComponent<Ground>().type;
+            foreach (string s in groundTypes)
+            {
+                if(s == s1)
+                {
+                    targetSlots.Add(other);
+                    other.gameObject.GetComponent<Ground>().isOccupied = true;
+                }
+            }
+
         }
     }
     private void OnTriggerExit2D(Collider2D other)
@@ -80,7 +109,7 @@ public class Drag2D : MonoBehaviour
         {
             if (slot == other)
             {
-                other.gameObject.GetComponent<Slot>().isOccupied = false;
+                other.gameObject.GetComponent<Ground>().isOccupied = false;
                 targetSlots.Remove(slot);
                 break;
             }
