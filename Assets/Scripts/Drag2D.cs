@@ -25,6 +25,7 @@ public class Drag2D : MonoBehaviour
     }
     void Awake()
     {
+        transform.position = new Vector3(transform.position.x, transform.position.y, -1);
         t = RateTime;
         mainCamera = Camera.main;
         startPosition = transform.position;
@@ -36,6 +37,7 @@ public class Drag2D : MonoBehaviour
 
     private void OnMouseDown()
     {
+        transform.position = new Vector3(transform.position.x, transform.position.y, -2);
         Vector3 mouseWorld = GetMouseWorldPosition();
         offset = transform.position - mouseWorld;
         
@@ -44,16 +46,19 @@ public class Drag2D : MonoBehaviour
     private void OnMouseUp()
     {
         float magn = 999999999f;
-        Vector3 a = Vector3.zero;
         foreach (var slot in targetSlots)
         {
-            if ((slot.transform.position - transform.position).magnitude <= magn)
+            
+            float dist = Vector2.Distance(slot.transform.position, transform.position);
+            if (dist <= magn)
             {
-                magn = (slot.transform.position - transform.position).magnitude;
-                startPosition = slot.transform.position;
+                magn = dist;
+                startPosition = new Vector3(slot.transform.position.x, slot.transform.position.y,-1);
             }
         }
+        transform.position = new Vector3(transform.position.x, transform.position.y, -1);
         isDragging = false;
+
         if (canCombine)
         {
             GetComponent<Component>().Combine(combineTarget);
@@ -63,7 +68,9 @@ public class Drag2D : MonoBehaviour
     private void OnMouseDrag()
     {
         isDragging = true;
-        transform.position = GetMouseWorldPosition() + offset;
+        Vector3 targetPos = GetMouseWorldPosition() + offset;
+        targetPos.z = -2 ; 
+        transform.position = targetPos;
     }
     void Update()
     {
@@ -73,12 +80,13 @@ public class Drag2D : MonoBehaviour
             t = RateTime;
             AddCoin();
         }
-        if(transform.position != startPosition)
+        if (Vector3.Distance(transform.position, startPosition) > 0.01f)
         {
             onPlace = false;
         }
         else
         {
+            transform.position = startPosition;
             onPlace = true;
         }
         if (!isDragging && !onPlace)
@@ -135,7 +143,9 @@ public class Drag2D : MonoBehaviour
     {
         Vector3 mousePos = Input.mousePosition;
         mousePos.z = -mainCamera.transform.position.z;
-        return mainCamera.ScreenToWorldPoint(mousePos);
+        Vector3 worldPos = mainCamera.ScreenToWorldPoint(mousePos);
+        worldPos.z = transform.position.z; 
+        return worldPos;
     }
 
 }

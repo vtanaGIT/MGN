@@ -217,17 +217,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 975047269}
     m_Modifications:
+    - target: {fileID: 1668242472842750187, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
+      propertyPath: m_LayerOverridePriority
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 2370781910193788128, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
       propertyPath: m_Name
       value: WaterGround (5)
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -5.0791397
+      value: -5
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.8926
+      value: -2.8
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -260,6 +264,10 @@ PrefabInstance:
     - target: {fileID: 2907589667300319898, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3303243026985781638, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
+      propertyPath: m_SortingOrder
+      value: -2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -481,17 +489,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 975047269}
     m_Modifications:
+    - target: {fileID: 1668242472842750187, guid: 5d50432fd8087724eb0178bd4830bd7b, type: 3}
+      propertyPath: m_LayerOverridePriority
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 2370781910193788128, guid: 5d50432fd8087724eb0178bd4830bd7b, type: 3}
       propertyPath: m_Name
       value: AirGround
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 5d50432fd8087724eb0178bd4830bd7b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 10.72086
+      value: 10.72
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 5d50432fd8087724eb0178bd4830bd7b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.2874002
+      value: 2.2
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 5d50432fd8087724eb0178bd4830bd7b, type: 3}
       propertyPath: m_LocalPosition.z
@@ -524,6 +536,10 @@ PrefabInstance:
     - target: {fileID: 2907589667300319898, guid: 5d50432fd8087724eb0178bd4830bd7b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3303243026985781638, guid: 5d50432fd8087724eb0178bd4830bd7b, type: 3}
+      propertyPath: m_SortingOrder
+      value: -2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -622,17 +638,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 975047269}
     m_Modifications:
+    - target: {fileID: 1668242472842750187, guid: 163001bb20e8bd8489b9b880d7e40460, type: 3}
+      propertyPath: m_LayerOverridePriority
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 2370781910193788128, guid: 163001bb20e8bd8489b9b880d7e40460, type: 3}
       propertyPath: m_Name
       value: FireGround (2)
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 163001bb20e8bd8489b9b880d7e40460, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.52086
+      value: 7.52
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 163001bb20e8bd8489b9b880d7e40460, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.11260003
+      value: -0.11
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 163001bb20e8bd8489b9b880d7e40460, type: 3}
       propertyPath: m_LocalPosition.z
@@ -666,6 +686,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3303243026985781638, guid: 163001bb20e8bd8489b9b880d7e40460, type: 3}
+      propertyPath: m_SortingOrder
+      value: -2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -679,6 +703,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 975047269}
     m_Modifications:
+    - target: {fileID: 1668242472842750187, guid: 163001bb20e8bd8489b9b880d7e40460, type: 3}
+      propertyPath: m_LayerOverridePriority
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 2370781910193788128, guid: 163001bb20e8bd8489b9b880d7e40460, type: 3}
       propertyPath: m_Name
       value: FireGround
@@ -723,6 +751,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3303243026985781638, guid: 163001bb20e8bd8489b9b880d7e40460, type: 3}
+      propertyPath: m_SortingOrder
+      value: -2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -746,17 +778,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 975047269}
     m_Modifications:
+    - target: {fileID: 1668242472842750187, guid: 163001bb20e8bd8489b9b880d7e40460, type: 3}
+      propertyPath: m_LayerOverridePriority
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 2370781910193788128, guid: 163001bb20e8bd8489b9b880d7e40460, type: 3}
       propertyPath: m_Name
       value: FireGround (1)
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 163001bb20e8bd8489b9b880d7e40460, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 7.38086
+      value: 7.38
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 163001bb20e8bd8489b9b880d7e40460, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -3.4326
+      value: -3.4
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 163001bb20e8bd8489b9b880d7e40460, type: 3}
       propertyPath: m_LocalPosition.z
@@ -789,6 +825,10 @@ PrefabInstance:
     - target: {fileID: 2907589667300319898, guid: 163001bb20e8bd8489b9b880d7e40460, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3303243026985781638, guid: 163001bb20e8bd8489b9b880d7e40460, type: 3}
+      propertyPath: m_SortingOrder
+      value: -2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -873,17 +913,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 975047269}
     m_Modifications:
+    - target: {fileID: 1668242472842750187, guid: 5d50432fd8087724eb0178bd4830bd7b, type: 3}
+      propertyPath: m_LayerOverridePriority
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 2370781910193788128, guid: 5d50432fd8087724eb0178bd4830bd7b, type: 3}
       propertyPath: m_Name
       value: AirGround (1)
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 5d50432fd8087724eb0178bd4830bd7b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 10.520033
+      value: 10.52
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 5d50432fd8087724eb0178bd4830bd7b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.9067422
+      value: -1.9
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 5d50432fd8087724eb0178bd4830bd7b, type: 3}
       propertyPath: m_LocalPosition.z
@@ -917,6 +961,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3303243026985781638, guid: 5d50432fd8087724eb0178bd4830bd7b, type: 3}
+      propertyPath: m_SortingOrder
+      value: -2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -930,6 +978,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 975047269}
     m_Modifications:
+    - target: {fileID: 1668242472842750187, guid: 163001bb20e8bd8489b9b880d7e40460, type: 3}
+      propertyPath: m_LayerOverridePriority
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 2370781910193788128, guid: 163001bb20e8bd8489b9b880d7e40460, type: 3}
       propertyPath: m_Name
       value: FireGround (4)
@@ -974,6 +1026,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3303243026985781638, guid: 163001bb20e8bd8489b9b880d7e40460, type: 3}
+      propertyPath: m_SortingOrder
+      value: -2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -987,17 +1043,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 975047269}
     m_Modifications:
+    - target: {fileID: 1668242472842750187, guid: 5d50432fd8087724eb0178bd4830bd7b, type: 3}
+      propertyPath: m_LayerOverridePriority
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 2370781910193788128, guid: 5d50432fd8087724eb0178bd4830bd7b, type: 3}
       propertyPath: m_Name
       value: AirGround (2)
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 5d50432fd8087724eb0178bd4830bd7b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.2008605
+      value: 1.2
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 5d50432fd8087724eb0178bd4830bd7b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.3374
+      value: 2.3
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 5d50432fd8087724eb0178bd4830bd7b, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1030,6 +1090,10 @@ PrefabInstance:
     - target: {fileID: 2907589667300319898, guid: 5d50432fd8087724eb0178bd4830bd7b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3303243026985781638, guid: 5d50432fd8087724eb0178bd4830bd7b, type: 3}
+      propertyPath: m_SortingOrder
+      value: -2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1138,6 +1202,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 975047269}
     m_Modifications:
+    - target: {fileID: 1668242472842750187, guid: 163001bb20e8bd8489b9b880d7e40460, type: 3}
+      propertyPath: m_LayerOverridePriority
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 2370781910193788128, guid: 163001bb20e8bd8489b9b880d7e40460, type: 3}
       propertyPath: m_Name
       value: FireGround (5)
@@ -1148,7 +1216,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 163001bb20e8bd8489b9b880d7e40460, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.18000025
+      value: -0.18
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 163001bb20e8bd8489b9b880d7e40460, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1182,6 +1250,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3303243026985781638, guid: 163001bb20e8bd8489b9b880d7e40460, type: 3}
+      propertyPath: m_SortingOrder
+      value: -2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1200,6 +1272,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 975047269}
     m_Modifications:
+    - target: {fileID: 1668242472842750187, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
+      propertyPath: m_LayerOverridePriority
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 2370781910193788128, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
       propertyPath: m_Name
       value: WaterGround (1)
@@ -1243,6 +1319,10 @@ PrefabInstance:
     - target: {fileID: 2907589667300319898, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3303243026985781638, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
+      propertyPath: m_SortingOrder
+      value: -2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1292,17 +1372,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 975047269}
     m_Modifications:
+    - target: {fileID: 1668242472842750187, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
+      propertyPath: m_LayerOverridePriority
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 2370781910193788128, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
       propertyPath: m_Name
       value: WaterGround (3)
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.7191396
+      value: -4.7
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.8874002
+      value: 2.8
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1335,6 +1419,10 @@ PrefabInstance:
     - target: {fileID: 2907589667300319898, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3303243026985781638, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
+      propertyPath: m_SortingOrder
+      value: -2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1424,17 +1512,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 975047269}
     m_Modifications:
+    - target: {fileID: 1668242472842750187, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
+      propertyPath: m_LayerOverridePriority
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 2370781910193788128, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
       propertyPath: m_Name
       value: WaterGround (4)
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -4.76914
+      value: -4.76
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -0.07260001
+      value: -0.07
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1467,6 +1559,10 @@ PrefabInstance:
     - target: {fileID: 2907589667300319898, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3303243026985781638, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
+      propertyPath: m_SortingOrder
+      value: -2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1481,17 +1577,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 975047269}
     m_Modifications:
+    - target: {fileID: 1668242472842750187, guid: 5d50432fd8087724eb0178bd4830bd7b, type: 3}
+      propertyPath: m_LayerOverridePriority
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 2370781910193788128, guid: 5d50432fd8087724eb0178bd4830bd7b, type: 3}
       propertyPath: m_Name
       value: AirGround (3)
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 5d50432fd8087724eb0178bd4830bd7b, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 1.0000339
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 5d50432fd8087724eb0178bd4830bd7b, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.8567423
+      value: -1.8
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 5d50432fd8087724eb0178bd4830bd7b, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1524,6 +1624,10 @@ PrefabInstance:
     - target: {fileID: 2907589667300319898, guid: 5d50432fd8087724eb0178bd4830bd7b, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3303243026985781638, guid: 5d50432fd8087724eb0178bd4830bd7b, type: 3}
+      propertyPath: m_SortingOrder
+      value: -2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1623,17 +1727,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 975047269}
     m_Modifications:
+    - target: {fileID: 1668242472842750187, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
+      propertyPath: m_LayerOverridePriority
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 2370781910193788128, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
       propertyPath: m_Name
       value: WaterGround (2)
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.44086
+      value: 4.44
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -2.9425998
+      value: -2.9
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1666,6 +1774,10 @@ PrefabInstance:
     - target: {fileID: 2907589667300319898, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3303243026985781638, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
+      propertyPath: m_SortingOrder
+      value: -2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -1755,6 +1867,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 975047269}
     m_Modifications:
+    - target: {fileID: 1668242472842750187, guid: 163001bb20e8bd8489b9b880d7e40460, type: 3}
+      propertyPath: m_LayerOverridePriority
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 2370781910193788128, guid: 163001bb20e8bd8489b9b880d7e40460, type: 3}
       propertyPath: m_Name
       value: FireGround (3)
@@ -1799,6 +1915,10 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3303243026985781638, guid: 163001bb20e8bd8489b9b880d7e40460, type: 3}
+      propertyPath: m_SortingOrder
+      value: -2
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -1817,17 +1937,21 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 975047269}
     m_Modifications:
+    - target: {fileID: 1668242472842750187, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
+      propertyPath: m_LayerOverridePriority
+      value: -1
+      objectReference: {fileID: 0}
     - target: {fileID: 2370781910193788128, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
       propertyPath: m_Name
       value: WaterGround
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 4.80086
+      value: 4.8
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 2.8374
+      value: 2.8
       objectReference: {fileID: 0}
     - target: {fileID: 2907589667300319898, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1860,6 +1984,10 @@ PrefabInstance:
     - target: {fileID: 2907589667300319898, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3303243026985781638, guid: 5e0dd6332dfc747489b9b871934bc37a, type: 3}
+      propertyPath: m_SortingOrder
+      value: -2
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

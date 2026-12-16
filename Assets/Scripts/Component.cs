@@ -15,6 +15,10 @@ public class Component : MonoBehaviour
         {
             name = "Components/FemBoy";
         }
+        else if (type == o2.GetComponent<Component>().type && type == "Fire")
+        {
+            name = "Components/BigFire";
+        }
         else
         {
              a = false;
