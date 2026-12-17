@@ -22,6 +22,8 @@ public class Drag2D : MonoBehaviour
     {
         plusOneParticles.transform.position = transform.position;
         plusOneParticles.Emit(1);
+        mainCamera.gameObject.GetComponent<Player>().ChangeMoney(1);
+
     }
     void Awake()
     {
