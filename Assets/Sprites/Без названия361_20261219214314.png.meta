@@ -1,16 +1,16 @@
 fileFormatVersion: 2
-guid: ad294983a03495643b699346fc5a085c
+guid: 04485ddceb858b14e897ba826b7eb3ce
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: -5105214412974433031
-    second: AirLand_0
+      213: -732198294339675136
+    second: "\u0411\u0435\u0437 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u044F361_20261219214314_0"
   - first:
-      213: 5091925603149976385
-    second: AirLand_1
+      213: -8332078268932559198
+    second: "\u0411\u0435\u0437 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u044F361_20261219214314_1"
   - first:
-      213: -8507519572650603588
-    second: AirLand_2
+      213: 6451213272190993279
+    second: "\u0411\u0435\u0437 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u044F361_20261219214314_2"
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -102,119 +102,71 @@ TextureImporter:
     ignorePlatformSupport: 0
     androidETC2FallbackOverride: 0
     forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: Android
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
-  - serializedVersion: 4
-    buildTarget: WebGL
-    maxTextureSize: 2048
-    resizeAlgorithm: 0
-    textureFormat: -1
-    textureCompression: 1
-    compressionQuality: 50
-    crunchedCompression: 0
-    allowsAlphaSplitting: 0
-    overridden: 0
-    ignorePlatformSupport: 0
-    androidETC2FallbackOverride: 0
-    forceMaximumCompressionQuality_BC6H_BC7: 0
   spriteSheet:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: AirLand_0
+      name: "\u0411\u0435\u0437 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u044F361_20261219214314_0"
       rect:
         serializedVersion: 2
-        x: 66
-        y: 77
-        width: 752
-        height: 877
-      alignment: 9
-      pivot: {x: 0.5344282, y: 0.44833818}
+        x: 444
+        y: 261
+        width: 3494
+        height: 2462
+      alignment: 0
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 9fc547c3a82a629b0800000000000000
-      internalID: -5105214412974433031
+      spriteID: 00c9cb8d785b6d5f0800000000000000
+      internalID: -732198294339675136
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: AirLand_1
+      name: "\u0411\u0435\u0437 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u044F361_20261219214314_1"
       rect:
         serializedVersion: 2
-        x: 436
-        y: 800
-        width: 358
-        height: 157
+        x: 2162
+        y: 2683
+        width: 17
+        height: 12
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: 143987e9b572aa640800000000000000
-      internalID: 5091925603149976385
+      spriteID: 2aee58ba5f28e5c80800000000000000
+      internalID: -8332078268932559198
       vertices: []
       indices: 
       edges: []
       weights: []
     - serializedVersion: 2
-      name: AirLand_2
+      name: "\u0411\u0435\u0437 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u044F361_20261219214314_2"
       rect:
         serializedVersion: 2
-        x: 438
-        y: 78
-        width: 375
-        height: 164
+        x: 451
+        y: 1647
+        width: 8
+        height: 12
       alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+      pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: cbb4a7006083fe980800000000000000
-      internalID: -8507519572650603588
-      vertices: []
-      indices: 
-      edges: []
-      weights: []
-    - serializedVersion: 2
-      name: AirLand_3
-      rect:
-        serializedVersion: 2
-        x: 895
-        y: 619
-        width: 13
-        height: 48
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
-      border: {x: 0, y: 0, z: 0, w: 0}
-      customData: 
-      outline: []
-      physicsShape: []
-      tessellationDetail: 0
-      bones: []
-      spriteID: be57bbf91d12a374eac93ebf5fe3711d
-      internalID: 1638440093
+      spriteID: f73ca338a40578950800000000000000
+      internalID: 6451213272190993279
       vertices: []
       indices: 
       edges: []
@@ -223,7 +175,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 86c0738461e72154f925b1db764ea84d
+    spriteID: 
     internalID: 0
     vertices: []
     indices: 
@@ -233,10 +185,9 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      AirLand_0: -5105214412974433031
-      AirLand_1: 5091925603149976385
-      AirLand_2: -8507519572650603588
-      AirLand_3: 1638440093
+      "\u0411\u0435\u0437 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u044F361_20261219214314_0": -732198294339675136
+      "\u0411\u0435\u0437 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u044F361_20261219214314_1": -8332078268932559198
+      "\u0411\u0435\u0437 \u043D\u0430\u0437\u0432\u0430\u043D\u0438\u044F361_20261219214314_2": 6451213272190993279
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 
