@@ -1,2 +1,12 @@
 fileFormatVersion: 2
 guid: 8f5f50a8e39b83d4a96d22fb3d182faf
+MonoImporter:
+  externalObjects: {}
+  serializedVersion: 2
+  defaultReferences:
+  - tile: {fileID: 2370781910193788128, guid: fd52c60e40a41b848997d7813b406ba9, type: 3}
+  executionOrder: 0
+  icon: {instanceID: 0}
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

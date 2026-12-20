@@ -106,7 +106,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: '::'
   isOccupied: 0
-  type: Air
+  type: Plant
 --- !u!61 &1668242472842750187
 BoxCollider2D:
   m_ObjectHideFlags: 0

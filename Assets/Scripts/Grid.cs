@@ -8,20 +8,31 @@ public class Grid : MonoBehaviour
     public int cols = 10;
     public int rows = 10;
     public GameObject[,] tiles;
+    public bool[] cells;
+    void OnValidate()
+    {
+        if (cells == null || cells.Length != rows * cols)
+        {
+            System.Array.Resize(ref cells, rows * cols);
+            for (int i = 0; i < cells.Length; i++) { cells[i] = true; }
+        }
+    }
     void Start()
     {
-        tiles = new GameObject[2*rows, 2 * cols];
+        tiles = new GameObject[rows, cols];
         DrawGrid();
     }
     //-0.94x   .36f*j
     private void DrawGrid()
     {
-        for(int i = -rows; i < rows; i++)
+        for(int i = 0; i < rows; i++)
         {
-            for (int j = -cols; j < cols; j++)
+            for (int j = 0; j < cols; j++)
             {
-                
-                tiles[rows+i,cols+ j] = Instantiate(tile, new Vector3(XSize * (i - j) - (0.94f-XSize)*j, YSize*(j+i)+ (.36f-YSize) * j, 0), Quaternion.identity, gameObject.transform);
+                if (cells[(rows - i -1) * cols + cols-j-1] == true)
+                {
+                    tiles[i, j] = Instantiate(tile, new Vector3(XSize * (i - j) - (0.94f - XSize) * j, YSize * (j + i) + (.36f - YSize) * j, 0) + transform.position, transform.rotation, gameObject.transform);
+                }
             }
         }
     }
