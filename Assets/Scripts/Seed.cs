@@ -18,7 +18,7 @@ public class Seed : MonoBehaviour
     void Start()
     {
         mainCamera = Camera.main;
-        if (size!=3 || size != 1)
+        if (size!=3 && size != 1)
         {
             if (size - 3 < size - 1)
             {
@@ -163,7 +163,7 @@ public class Seed : MonoBehaviour
             g.GetComponent<Ground>().type = pr.GetComponent<Ground>().type;
 
         }
-        //Destroy(this.gameObject);
+        Destroy(this.gameObject);
     }
     private Vector3 GetMouseWorldPosition()
     {
@@ -178,7 +178,6 @@ public class Seed : MonoBehaviour
         if (other.CompareTag("Slot"))
         {
             targetSlots.Add(other);
-            //Debug.Log("+1")
         }
     }
     private void OnTriggerExit2D(Collider2D other)

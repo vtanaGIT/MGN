@@ -9,12 +9,14 @@ public class Drag2D : MonoBehaviour
     private Camera mainCamera;
     public Vector3 startPosition;
     public bool onPlace = true;
-    private bool isDragging = false;
-    private List<Collider2D> targetSlots = new List<Collider2D>();
+    public bool isDragging = false;
+    [SerializeField]private List<Collider2D> targetSlots = new List<Collider2D>();
+    public Ground targetSlot = null;
     private bool canCombine = false;
     public GameObject combineTarget = null;
     public string[] groundTypes;
     public ParticleSystem plusOneParticles;
+    public bool Planting;
 
     public float RateTime;
     private float t;
@@ -47,19 +49,27 @@ public class Drag2D : MonoBehaviour
     }
     private void OnMouseUp()
     {
-        float magn = 999999999f;
-        foreach (var slot in targetSlots)
-        {
-            
-            float dist = Vector2.Distance(slot.transform.position, transform.position);
-            if (dist <= magn)
-            {
-                magn = dist;
-                startPosition = new Vector3(slot.transform.position.x, slot.transform.position.y,-1);
-            }
-        }
-        transform.position = new Vector3(transform.position.x, transform.position.y, -1);
         isDragging = false;
+        transform.position = new Vector3(transform.position.x, transform.position.y, -1);
+        if (targetSlots.Count != 0)
+        {
+            float magn = 999999999f;
+            foreach (var slot in targetSlots)
+            {
+
+                float dist = Vector2.Distance(slot.transform.position, transform.position);
+                if (dist <= magn)
+                {
+                    magn = dist;
+                    targetSlot = slot.gameObject.GetComponent<Ground>();
+                    startPosition = new Vector3(slot.transform.position.x, slot.transform.position.y, -1);
+                }
+            }
+            targetSlot.isOccupied = true;
+            
+            
+
+        }
 
         if (canCombine)
         {
@@ -69,6 +79,10 @@ public class Drag2D : MonoBehaviour
 
     private void OnMouseDrag()
     {
+        if (targetSlot != null)
+        {
+            targetSlot.isOccupied = false;
+        }
         isDragging = true;
         Vector3 targetPos = GetMouseWorldPosition() + offset;
         targetPos.z = -2 ; 
@@ -76,8 +90,34 @@ public class Drag2D : MonoBehaviour
     }
     void Update()
     {
+        if (Planting)
+        {
+            startPosition = GetMouseWorldPosition();
+            transform.position = GetMouseWorldPosition();
+            if (Input.GetMouseButton(0))
+            {
+                if (targetSlots.Count !=0)
+                {
+                    float magn = 999999999f;
+                    foreach (var slot in targetSlots)
+                    {
+
+                        float dist = Vector2.Distance(slot.transform.position, transform.position);
+                        if (dist <= magn)
+                        {
+                            magn = dist;
+                            targetSlot = slot.GetComponent<Ground>();
+                        }
+                    }
+                    startPosition = targetSlot.gameObject.transform.position;
+                    targetSlot.isOccupied = true;
+                    isDragging = false;
+                    Planting = false;
+                }
+            }
+        }
         t-= Time.deltaTime;
-        if (t < 0)
+        if (t < 0&&!isDragging&&onPlace)
         {
             t = RateTime;
             AddCoin();
@@ -107,7 +147,6 @@ public class Drag2D : MonoBehaviour
                 if(s == s1)
                 {
                     targetSlots.Add(other);
-                    other.gameObject.GetComponent<Ground>().isOccupied = true;
                 }
             }
 
@@ -119,7 +158,6 @@ public class Drag2D : MonoBehaviour
         {
             if (slot == other)
             {
-                other.gameObject.GetComponent<Ground>().isOccupied = false;
                 targetSlots.Remove(slot);
                 break;
             }

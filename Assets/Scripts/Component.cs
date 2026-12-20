@@ -7,17 +7,9 @@ public class Component : MonoBehaviour
     public void Combine(GameObject o2)
     {
         bool a = true;
-        if(type + o2.GetComponent<Component>().type == "BoyFire"||type + o2.GetComponent<Component>().type == "FireBoy")
+        if(type + o2.GetComponent<Component>().type == "PlantStone"||type + o2.GetComponent<Component>().type == "StonePlant")
         {
-            name = "Components/FireBoy";
-        }
-        else if(type == o2.GetComponent<Component>().type&&type == "Boy")
-        {
-            name = "Components/FemBoy";
-        }
-        else if (type == o2.GetComponent<Component>().type && type == "Fire")
-        {
-            name = "Components/BigFire";
+            name = "Components/PlantStone";
         }
         else
         {
@@ -27,6 +19,8 @@ public class Component : MonoBehaviour
         {
             GameObject o = Instantiate(Resources.Load<GameObject>(name), transform.position, transform.rotation);
             o.GetComponent<Drag2D>().startPosition = o2.GetComponent<Drag2D>().startPosition;
+            o.GetComponent<Drag2D>().targetSlot = o2.GetComponent<Drag2D>().targetSlot;
+            o.GetComponent<Drag2D>().Planting = false;
             Destroy(o2);
             Destroy(this.gameObject);
         }
