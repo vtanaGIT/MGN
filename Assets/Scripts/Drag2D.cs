@@ -1,6 +1,4 @@
 using System.Collections.Generic;
-using Unity.VisualScripting;
-using UnityEditor.Rendering;
 using UnityEngine;
 
 public class Drag2D : MonoBehaviour
@@ -10,182 +8,143 @@ public class Drag2D : MonoBehaviour
     public Vector3 startPosition;
     public bool onPlace = true;
     public bool isDragging = false;
-    [SerializeField]private List<Collider2D> targetSlots = new List<Collider2D>();
+    private readonly List<Collider2D> nearSlots = new List<Collider2D>(); // ВСЕ клетки рядом
     public Ground targetSlot = null;
-    private bool canCombine = false;
-    public GameObject combineTarget = null;
     public string[] groundTypes;
     public ParticleSystem plusOneParticles;
     public bool Planting;
 
     public float RateTime;
     private float t;
-    public void AddCoin()
-    {
-        plusOneParticles.transform.position = transform.position;
-        plusOneParticles.Emit(1);
-        mainCamera.gameObject.GetComponent<Player>().ChangeMoney(1);
 
-    }
     void Awake()
     {
-        transform.position = new Vector3(transform.position.x, transform.position.y, -1);
         t = RateTime;
         mainCamera = Camera.main;
         startPosition = transform.position;
-        if(combineTarget != null)
+    }
+
+    void Start()
+    {
+        // для монстров, заранее расставленных в сцене
+        if (targetSlot != null) PlaceOn(targetSlot);
+    }
+
+    public void PlaceOn(Ground slot)
+    {
+        if (targetSlot != null && targetSlot.occupant == this) targetSlot.occupant = null;
+        targetSlot = slot;
+        slot.occupant = this;
+        Vector3 p = slot.transform.position;
+        startPosition = new Vector3(p.x, p.y, p.y * 0.01f - 1f); // кто ниже, тот спереди
+    }
+
+    private bool Fits(Ground slot) => System.Array.IndexOf(groundTypes, slot.type) >= 0;
+
+    private Ground NearestSlot()
+    {
+        Ground best = null;
+        float bestDist = float.MaxValue;
+        foreach (Collider2D c in nearSlots)
         {
-            startPosition = combineTarget.transform.position;
+            float d = Vector2.Distance(c.transform.position, transform.position);
+            if (d < bestDist)
+            {
+                bestDist = d;
+                best = c.GetComponent<Ground>();
+            }
         }
+        return best;
     }
 
     private void OnMouseDown()
     {
-        transform.position = new Vector3(transform.position.x, transform.position.y, -2);
-        Vector3 mouseWorld = GetMouseWorldPosition();
-        offset = transform.position - mouseWorld;
-        
-
-    }
-    private void OnMouseUp()
-    {
-        isDragging = false;
-        transform.position = new Vector3(transform.position.x, transform.position.y, -1);
-        if (targetSlots.Count != 0)
-        {
-            float magn = 999999999f;
-            foreach (var slot in targetSlots)
-            {
-
-                float dist = Vector2.Distance(slot.transform.position, transform.position);
-                if (dist <= magn)
-                {
-                    magn = dist;
-                    targetSlot = slot.gameObject.GetComponent<Ground>();
-                    startPosition = new Vector3(slot.transform.position.x, slot.transform.position.y, -1);
-                }
-            }
-            targetSlot.isOccupied = true;
-            
-            
-
-        }
-
-        if (canCombine)
-        {
-            GetComponent<Component>().Combine(combineTarget);
-        }
+        if (Planting) return;
+        offset = transform.position - GetMouseWorldPosition();
     }
 
     private void OnMouseDrag()
     {
-        if (targetSlot != null)
-        {
-            targetSlot.isOccupied = false;
-        }
+        if (Planting) return;
         isDragging = true;
-        Vector3 targetPos = GetMouseWorldPosition() + offset;
-        targetPos.z = -2 ; 
-        transform.position = targetPos;
+        Vector3 p = GetMouseWorldPosition() + offset;
+        p.z = -3f;
+        transform.position = p;
     }
+
+    private void OnMouseUp()
+    {
+        if (Planting || !isDragging) return;
+        isDragging = false;
+
+        Ground slot = NearestSlot();
+        if (slot == null || slot == targetSlot) return; // вернётся на место
+
+        if (slot.occupant != null)
+        {
+            // слияние только если бросили на клетку другого монстра
+            GetComponent<Component>().Combine(slot.occupant.GetComponent<Component>());
+        }
+        else if (Fits(slot))
+        {
+            PlaceOn(slot);
+        }
+    }
+
     void Update()
     {
         if (Planting)
         {
-            startPosition = GetMouseWorldPosition();
             transform.position = GetMouseWorldPosition();
-            if (Input.GetMouseButton(0))
+            startPosition = transform.position;
+            if (Input.GetMouseButtonDown(0))
             {
-                if (targetSlots.Count !=0)
+                Ground slot = NearestSlot();
+                if (slot != null && !slot.isOccupied && Fits(slot))
                 {
-                    float magn = 999999999f;
-                    foreach (var slot in targetSlots)
-                    {
-
-                        float dist = Vector2.Distance(slot.transform.position, transform.position);
-                        if (dist <= magn)
-                        {
-                            magn = dist;
-                            targetSlot = slot.GetComponent<Ground>();
-                        }
-                    }
-                    startPosition = targetSlot.gameObject.transform.position;
-                    targetSlot.isOccupied = true;
-                    isDragging = false;
+                    PlaceOn(slot);
                     Planting = false;
                 }
             }
+            return; // пока не посажен, монет не приносит
         }
-        t-= Time.deltaTime;
-        if (t < 0&&!isDragging&&onPlace)
+
+        if (!isDragging)
+        {
+            transform.position = Vector3.Lerp(transform.position, startPosition, 10 * Time.deltaTime);
+            if (Vector3.Distance(transform.position, startPosition) <= 0.01f)
+                transform.position = startPosition;
+        }
+        onPlace = !isDragging && transform.position == startPosition;
+
+        t -= Time.deltaTime;
+        if (t < 0 && onPlace)
         {
             t = RateTime;
             AddCoin();
         }
-        if (Vector3.Distance(transform.position, startPosition) > 0.01f)
-        {
-            onPlace = false;
-        }
-        else
-        {
-            transform.position = startPosition;
-            onPlace = true;
-        }
-        if (!isDragging && !onPlace)
-        {
-            transform.position = Vector3.Lerp(transform.position, startPosition, 10 * Time.deltaTime);
-        }
-        
     }
+
+    public void AddCoin()
+    {
+        plusOneParticles.transform.position = transform.position;
+        plusOneParticles.Emit(1);
+        mainCamera.GetComponent<Player>().ChangeMoney(1);
+    }
+
     private void OnTriggerEnter2D(Collider2D other)
     {
-        if (other.CompareTag("Slot")&&other.gameObject.GetComponent<Ground>().isOccupied == false)
-        {
-            string s1 = other.gameObject.GetComponent<Ground>().type;
-            foreach (string s in groundTypes)
-            {
-                if(s == s1)
-                {
-                    targetSlots.Add(other);
-                }
-            }
+        if (other.CompareTag("Slot") && !nearSlots.Contains(other)) nearSlots.Add(other);
+    }
 
-        }
-    }
-    private void OnTriggerExit2D(Collider2D other)
-    {
-        foreach (var slot in targetSlots)
-        {
-            if (slot == other)
-            {
-                targetSlots.Remove(slot);
-                break;
-            }
-        }
-    }
-    private void OnCollisionEnter2D(Collision2D collision)
-    {
-        if(collision.gameObject.GetComponent<Drag2D>() != null)
-        {
-            canCombine = true;
-            combineTarget = collision.gameObject;
-        }
-    }
-    private void OnCollisionExit2D(Collision2D collision)
-    {
-        if (collision.gameObject.GetComponent<Drag2D>() != null)
-        {
-            canCombine = false;
-            combineTarget = null;
-        }
-    }
+    private void OnTriggerExit2D(Collider2D other) => nearSlots.Remove(other);
+
     private Vector3 GetMouseWorldPosition()
     {
         Vector3 mousePos = Input.mousePosition;
         mousePos.z = -mainCamera.transform.position.z;
         Vector3 worldPos = mainCamera.ScreenToWorldPoint(mousePos);
-        worldPos.z = transform.position.z; 
+        worldPos.z = transform.position.z;
         return worldPos;
     }
-
 }

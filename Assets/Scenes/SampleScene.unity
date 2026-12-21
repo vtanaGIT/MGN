@@ -5845,6 +5845,7 @@ RectTransform:
   - {fileID: 1981044047}
   - {fileID: 1465996383}
   - {fileID: 273717339}
+  - {fileID: 1910000001}
   m_Father: {fileID: 1034608226}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -6792,7 +6793,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1809041970
 RectTransform:
   m_ObjectHideFlags: 0
@@ -7206,6 +7207,59 @@ PrefabInstance:
     m_AddedGameObjects: []
     m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: 539c5c38d7c2f534f91e480382c61f5d, type: 3}
+--- !u!1001 &1910000000
+PrefabInstance:
+  m_ObjectHideFlags: 0
+  serializedVersion: 2
+  m_Modification:
+    serializedVersion: 3
+    m_TransformParent: {fileID: 1322729018}
+    m_Modifications:
+    - target: {fileID: 7733152614785003828, guid: 911ba09f7baa6fb44959c05461a43f23, type: 3}
+      propertyPath: im
+      value: 
+      objectReference: {fileID: 1910000002}
+    - target: {fileID: 7733152614785003828, guid: 911ba09f7baa6fb44959c05461a43f23, type: 3}
+      propertyPath: obj
+      value: 
+      objectReference: {fileID: 5100000000000000001, guid: 4f8a1c7e9b2d4e6fa3c5d7e9f1a2b3c4, type: 3}
+    - target: {fileID: 7733152614785003828, guid: 911ba09f7baa6fb44959c05461a43f23, type: 3}
+      propertyPath: price
+      value: 20
+      objectReference: {fileID: 0}
+    - target: {fileID: 9011850370416405403, guid: 911ba09f7baa6fb44959c05461a43f23, type: 3}
+      propertyPath: m_Name
+      value: PlantFood
+      objectReference: {fileID: 0}
+    - target: {fileID: 9017436627741948238, guid: 911ba09f7baa6fb44959c05461a43f23, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 9017436627741948238, guid: 911ba09f7baa6fb44959c05461a43f23, type: 3}
+      propertyPath: m_AnchoredPosition.y
+      value: 116
+      objectReference: {fileID: 0}
+    m_RemovedComponents: []
+    m_RemovedGameObjects: []
+    m_AddedGameObjects: []
+    m_AddedComponents: []
+  m_SourcePrefab: {fileID: 100100000, guid: 911ba09f7baa6fb44959c05461a43f23, type: 3}
+--- !u!224 &1910000001 stripped
+RectTransform:
+  m_CorrespondingSourceObject: {fileID: 9017436627741948238, guid: 911ba09f7baa6fb44959c05461a43f23, type: 3}
+  m_PrefabInstance: {fileID: 1910000000}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1910000002 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 7721273222343948631, guid: 911ba09f7baa6fb44959c05461a43f23, type: 3}
+  m_PrefabInstance: {fileID: 1910000000}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
 --- !u!1001 &1912259508
 PrefabInstance:
   m_ObjectHideFlags: 0

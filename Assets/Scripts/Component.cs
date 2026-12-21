@@ -1,35 +1,70 @@
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class Component : MonoBehaviour
 {
     public string type;
-    public void Combine(GameObject o2)
+
+    [SerializeField, Min(1)] private int maxLevel = 5;
+    // сколько ВСЕГО опыта нужно для уровней 2, 3, 4...
+    [SerializeField] private int[] xpForLevel = { 100, 250, 500, 1000 };
+    [SerializeField, Min(0)] private int xp;
+
+    public int Xp => xp;
+    public int MaxLevel => maxLevel;
+
+    public int Level
     {
-        bool a = true;
-        if(type + o2.GetComponent<Component>().type == "PlantStone"||type + o2.GetComponent<Component>().type == "StonePlant")
+        get
         {
-            name = "Components/PlantStone";
+            int level = 1;
+            while (level < maxLevel && level - 1 < xpForLevel.Length && xp >= xpForLevel[level - 1])
+                level++;
+            return level;
         }
-        else
-        {
-             a = false;
-        }
-        if (a)
-        {
-            GameObject o = Instantiate(Resources.Load<GameObject>(name), transform.position, transform.rotation);
-            o.GetComponent<Drag2D>().startPosition = o2.GetComponent<Drag2D>().startPosition;
-            o.GetComponent<Drag2D>().targetSlot = o2.GetComponent<Drag2D>().targetSlot;
-            o.GetComponent<Drag2D>().Planting = false;
-            Destroy(o2);
-            Destroy(this.gameObject);
-        }
-        
     }
 
-    // Update is called once per frame
-    void Update()
+    // возвращает true, если уровень повысился
+    public bool AddXp(int amount)
     {
-        
+        if (amount <= 0) return false;
+        int oldLevel = Level;
+        xp += amount;
+        return Level > oldLevel;
+    }
+
+    private void OnValidate()
+    {
+        int count = Mathf.Max(0, maxLevel - 1);
+        if (xpForLevel == null) xpForLevel = new int[0];
+        if (xpForLevel.Length != count) System.Array.Resize(ref xpForLevel, count);
+
+        // каждый следующий порог должен быть больше предыдущего
+        int previous = 0;
+        for (int i = 0; i < count; i++)
+        {
+            if (xpForLevel[i] <= previous) xpForLevel[i] = previous + 100;
+            previous = xpForLevel[i];
+        }
+    }
+
+    public bool Combine(Component other)
+    {
+        bool match = (type == "Plant" && other.type == "Stone") ||
+                     (type == "Stone" && other.type == "Plant");
+        if (!match) return false;
+
+        Drag2D mine = GetComponent<Drag2D>();
+        Ground slot = other.GetComponent<Drag2D>().targetSlot;
+
+        GameObject prefab = Resources.Load<GameObject>("Components/PlantStone");
+        Drag2D result = Instantiate(prefab, other.transform.position, transform.rotation).GetComponent<Drag2D>();
+        result.Planting = false;
+
+        if (mine.targetSlot != null) mine.targetSlot.occupant = null; // освобождаем свою клетку
+        result.PlaceOn(slot);                                         // занимаем клетку партнёра
+
+        Destroy(other.gameObject);
+        Destroy(gameObject);
+        return true;
     }
 }

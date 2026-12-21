@@ -12,14 +12,21 @@ public class InventorySlot : MonoBehaviour
 
     public void Place()
     {
+        // еда появляется, только если на карте есть кого кормить, иначе остаётся в инвентаре
+        if (isFull && Object.TryGetComponent(out Food food) && !food.HasTarget()) return;
+
         if (isFull&&!Object.GetComponent<Drag2D>())
         {
             
+            Sprite icon = Image.GetComponent<Image>().sprite; // запоминаем иконку, пока не очистили
             Image.GetComponent<Image>().sprite = null;
             Image.GetComponent<Image>().color = baseColor;
             Button.SetActive(false);
             isFull = false;
-            Instantiate(Object);
+            GameObject spawned = Instantiate(Object);
+            // у еды без своего спрайта берём картинку из инвентаря
+            if (spawned.TryGetComponent(out Food spawnedFood) && spawned.GetComponent<SpriteRenderer>().sprite == null)
+                spawned.GetComponent<SpriteRenderer>().sprite = icon;
             Object = null;
             GetComponentInParent<Inventory>().gameObject.SetActive(false);
         }
