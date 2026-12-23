@@ -185,13 +185,13 @@ MonoBehaviour:
   startPosition: {x: 0, y: 0, z: 0}
   onPlace: 1
   isDragging: 0
-  targetSlots: []
   targetSlot: {fileID: 0}
-  combineTarget: {fileID: 0}
   groundTypes:
   - Plant
   plusOneParticles: {fileID: 4461086902694288205}
   Planting: 1
+  anyGround: 0
+  earnsCoins: 1
   RateTime: 3
 --- !u!114 &4181727555468522122
 MonoBehaviour:
@@ -206,6 +206,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Component
   type: Plant
+  maxLevel: 5
+  xpForLevel: 64000000fa000000f4010000e8030000
+  xp: 0
 --- !u!198 &4461086902694288205
 ParticleSystem:
   m_ObjectHideFlags: 0

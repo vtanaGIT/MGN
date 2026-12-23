@@ -5,11 +5,28 @@ public class Component : MonoBehaviour
     public string type;
 
     [SerializeField, Min(1)] private int maxLevel = 5;
-    // сколько ВСЕГО опыта нужно для уровней 2, 3, 4...
     [SerializeField] private int[] xpForLevel = { 100, 250, 500, 1000 };
     [SerializeField, Min(0)] private int xp;
 
     public int Xp => xp;
+
+    // прогресс до следующего уровня от 0 до 1 (на максимальном уровне - 1)
+    public float LevelProgress
+    {
+        get
+        {
+            int level = Level;
+            if (level >= maxLevel) return 1f;
+            int from = level == 1 ? 0 : xpForLevel[level - 2];
+            int to = xpForLevel[level - 1];
+            return Mathf.Clamp01((xp - from) / (float)Mathf.Max(1, to - from));
+        }
+    }
+
+    private void Awake()
+    {
+        if (!TryGetComponent<XpBar>(out _)) gameObject.AddComponent<XpBar>();
+    }
     public int MaxLevel => maxLevel;
 
     public int Level
@@ -49,14 +66,16 @@ public class Component : MonoBehaviour
 
     public bool Combine(Component other)
     {
-        bool match = (type == "Plant" && other.type == "Stone") ||
-                     (type == "Stone" && other.type == "Plant");
-        if (!match) return false;
+        string s = "";
+        if((type == "Plant" && other.type == "Stone") || (type == "Stone" && other.type == "Plant")){
+            s = "Components/PlantStone";
+        }
+        else { return false; }
 
         Drag2D mine = GetComponent<Drag2D>();
         Ground slot = other.GetComponent<Drag2D>().targetSlot;
 
-        GameObject prefab = Resources.Load<GameObject>("Components/PlantStone");
+        GameObject prefab = Resources.Load<GameObject>(s);
         Drag2D result = Instantiate(prefab, other.transform.position, transform.rotation).GetComponent<Drag2D>();
         result.Planting = false;
 

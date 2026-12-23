@@ -32,6 +32,18 @@ public class InventorySlot : MonoBehaviour
         }
         else if(isFull && Object.GetComponent<Drag2D>())
         {
+            // печка: любой грунт, проверять типы не нужно
+            if (Object.GetComponent<Drag2D>().anyGround)
+            {
+                Image.GetComponent<Image>().sprite = null;
+                Image.GetComponent<Image>().color = baseColor;
+                Button.SetActive(false);
+                isFull = false;
+                Instantiate(Object);
+                Object = null;
+                GetComponentInParent<Inventory>().gameObject.SetActive(false);
+                return;
+            }
             bool a = false;
             Grid g = Camera.main.gameObject.GetComponent<Player>().grid;
             for (int i = 0; i < g.tiles.GetLength(0); i++)

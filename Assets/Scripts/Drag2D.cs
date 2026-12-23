@@ -13,6 +13,8 @@ public class Drag2D : MonoBehaviour
     public string[] groundTypes;
     public ParticleSystem plusOneParticles;
     public bool Planting;
+    public bool anyGround;          // можно ставить на любой грунт (печка)
+    public bool earnsCoins = true;  // приносит ли монеты
 
     public float RateTime;
     private float t;
@@ -39,7 +41,7 @@ public class Drag2D : MonoBehaviour
         startPosition = new Vector3(p.x, p.y, p.y * 0.01f - 1f); // кто ниже, тот спереди
     }
 
-    private bool Fits(Ground slot) => System.Array.IndexOf(groundTypes, slot.type) >= 0;
+    private bool Fits(Ground slot) => anyGround || System.Array.IndexOf(groundTypes, slot.type) >= 0;
 
     private Ground NearestSlot()
     {
@@ -80,12 +82,13 @@ public class Drag2D : MonoBehaviour
         Ground slot = NearestSlot();
         if (slot == null || slot == targetSlot) return; // вернётся на место
 
-        if (slot.occupant != null)
-        {
-            // слияние только если бросили на клетку другого монстра
-            GetComponent<Component>().Combine(slot.occupant.GetComponent<Component>());
-        }
-        else if (Fits(slot))
+        //if (slot.occupant != null)
+        //{
+        //    // слияние только если бросили на клетку другого монстра (печка и т.п. не сливаются)
+        //    if (TryGetComponent(out Component mine) && slot.occupant.TryGetComponent(out Component theirs))
+        //        mine.Combine(theirs);
+        //}
+        if (slot.occupant == null && Fits(slot))
         {
             PlaceOn(slot);
         }
@@ -118,7 +121,7 @@ public class Drag2D : MonoBehaviour
         onPlace = !isDragging && transform.position == startPosition;
 
         t -= Time.deltaTime;
-        if (t < 0 && onPlace)
+        if (t < 0 && onPlace && earnsCoins)
         {
             t = RateTime;
             AddCoin();

@@ -6793,7 +6793,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &1809041970
 RectTransform:
   m_ObjectHideFlags: 0
@@ -7222,14 +7222,14 @@ PrefabInstance:
     - target: {fileID: 7733152614785003828, guid: 911ba09f7baa6fb44959c05461a43f23, type: 3}
       propertyPath: obj
       value: 
-      objectReference: {fileID: 5100000000000000001, guid: 4f8a1c7e9b2d4e6fa3c5d7e9f1a2b3c4, type: 3}
+      objectReference: {fileID: 5200000000000000001, guid: 7c2e9a4d1b8f4c3ea6d0f5b9e1c2d3a4, type: 3}
     - target: {fileID: 7733152614785003828, guid: 911ba09f7baa6fb44959c05461a43f23, type: 3}
       propertyPath: price
-      value: 20
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 9011850370416405403, guid: 911ba09f7baa6fb44959c05461a43f23, type: 3}
       propertyPath: m_Name
-      value: PlantFood
+      value: Oven
       objectReference: {fileID: 0}
     - target: {fileID: 9017436627741948238, guid: 911ba09f7baa6fb44959c05461a43f23, type: 3}
       propertyPath: m_AnchoredPosition.x
