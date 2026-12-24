@@ -3,6 +3,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 // Меню печки: показывается справа от печки и едет за ней, список еды открыт сразу.
+// Рецепты разбиты на разделы, закрытые рецепты открываются за деньги.
 // Создаётся из кода, рисуется ниже остальных интерфейсов.
 public class OvenUI : MonoBehaviour
 {
@@ -10,6 +11,10 @@ public class OvenUI : MonoBehaviour
 
     private const float Width = 480f;
     private const float Margin = 12f;
+
+    private static readonly Color normalColor = new Color(0.3f, 0.3f, 0.3f);
+    private static readonly Color lockedColor = new Color(0.28f, 0.2f, 0.2f);
+    private static readonly Color selectedColor = new Color(0.25f, 0.5f, 0.3f);
 
     private Oven oven;
     private int selected = -1;
@@ -19,7 +24,7 @@ public class OvenUI : MonoBehaviour
     private RectTransform panel;
     private Image[] recipeImages = new Image[0];
     private Button[] recipeButtons = new Button[0];
-    private Text info;
+    private Text info, startLabel;
     private Button startButton;
     private Font font;
 
@@ -67,14 +72,32 @@ public class OvenUI : MonoBehaviour
         oven = null;
     }
 
-    // собираем содержимое панели под текущий список рецептов
+    private static int CountIn(Oven.Recipe[] recipes, int section)
+    {
+        int count = 0;
+        foreach (Oven.Recipe r in recipes) if (r.section == section) count++;
+        return count;
+    }
+
+    // собираем содержимое панели под текущие рецепты и их разделы
     private void Build()
     {
         foreach (Transform child in panel) Destroy(child.gameObject);
 
         Oven.Recipe[] recipes = oven.recipes ?? new Oven.Recipe[0];
-        const float pad = 16f, rowH = 46f, infoH = 96f, startH = 52f, closeH = 40f, titleH = 40f, gap = 8f;
-        float height = pad + titleH + gap + recipes.Length * rowH + gap + infoH + gap + startH + gap + closeH + pad;
+        int sections = oven.SectionCount;
+        const float pad = 16f, rowH = 46f, headerH = 30f, noteH = 44f, infoH = 96f, startH = 52f, closeH = 40f, titleH = 40f, gap = 8f;
+
+        // высота списка: у каждого непустого раздела заголовок и либо рецепты, либо заметка о закрытом разделе
+        float listH = 0f;
+        for (int s = 1; s <= sections; s++)
+        {
+            int count = CountIn(recipes, s);
+            if (count == 0) continue;
+            listH += headerH + (oven.IsSectionOpen(s) ? count * rowH : noteH);
+        }
+
+        float height = pad + titleH + gap + listH + gap + infoH + gap + startH + gap + closeH + pad;
         panel.sizeDelta = new Vector2(Width, height);
 
         float inner = Width - pad * 2;
@@ -85,33 +108,68 @@ public class OvenUI : MonoBehaviour
 
         recipeImages = new Image[recipes.Length];
         recipeButtons = new Button[recipes.Length];
-        for (int i = 0; i < recipes.Length; i++)
+
+        for (int s = 1; s <= sections; s++)
         {
-            int index = i; // копия для лямбды
-            Oven.Recipe r = recipes[i];
-            string label = r.title + "  |  " + r.price + " монет  |  " + r.seconds + " с";
-            recipeButtons[i] = MakeButton("Recipe" + i, panel, label, new Vector2(0, y - rowH / 2 + 2), new Vector2(inner, rowH - 4), () =>
+            if (CountIn(recipes, s) == 0) continue;
+
+            MakeText("Header" + s, panel, "Раздел " + s, 22, new Vector2(0, y - headerH / 2), new Vector2(inner, headerH));
+            y -= headerH;
+
+            if (!oven.IsSectionOpen(s))
             {
-                selected = index;
-                message = "";
-            });
-            recipeImages[i] = recipeButtons[i].GetComponent<Image>();
-            y -= rowH;
+                Text note = MakeText("Locked" + s, panel, "Откроется, когда в предыдущем разделе всё будет куплено", 20,
+                    new Vector2(0, y - noteH / 2), new Vector2(inner, noteH));
+                note.color = new Color(0.7f, 0.7f, 0.7f);
+                y -= noteH;
+                continue;
+            }
+
+            for (int i = 0; i < recipes.Length; i++)
+            {
+                if (recipes[i].section != s) continue;
+
+                int index = i; // копия для лямбды
+                Oven.Recipe r = recipes[i];
+                string label = oven.IsUnlocked(r)
+                    ? r.title + "  |  " + r.price + " монет  |  " + r.seconds + " с"
+                    : r.title + "  |  закрыто, открыть за " + r.unlockPrice;
+
+                recipeButtons[i] = MakeButton("Recipe" + i, panel, label, new Vector2(0, y - rowH / 2 + 2), new Vector2(inner, rowH - 4), () =>
+                {
+                    selected = index;
+                    message = "";
+                });
+                recipeImages[i] = recipeButtons[i].GetComponent<Image>();
+                y -= rowH;
+            }
         }
         y -= gap;
 
         info = MakeText("Info", panel, "", 24, new Vector2(0, y - infoH / 2), new Vector2(inner, infoH));
         y -= infoH + gap;
 
-        startButton = MakeButton("Start", panel, "Готовить", new Vector2(0, y - startH / 2), new Vector2(300, startH), StartCooking);
+        startButton = MakeButton("Start", panel, "Готовить", new Vector2(0, y - startH / 2), new Vector2(300, startH), OnStartClicked);
+        startLabel = startButton.GetComponentInChildren<Text>();
         y -= startH + gap;
 
         MakeButton("Close", panel, "Закрыть", new Vector2(0, y - closeH / 2), new Vector2(200, closeH), Close);
     }
 
-    private void StartCooking()
+    // для закрытого рецепта кнопка покупает его, для открытого запускает готовку
+    private void OnStartClicked()
     {
-        message = oven.StartCooking(selected) ?? "";
+        if (selected < 0) return;
+
+        if (!oven.IsUnlocked(oven.recipes[selected]))
+        {
+            message = oven.Unlock(selected) ?? "";
+            if (message == "") Build(); // мог открыться следующий раздел
+        }
+        else
+        {
+            message = oven.StartCooking(selected) ?? "";
+        }
     }
 
     private void Update()
@@ -125,10 +183,14 @@ public class OvenUI : MonoBehaviour
         // подсветка: во время готовки - то, что готовится, иначе - выбранное
         for (int i = 0; i < recipeButtons.Length; i++)
         {
+            if (recipeButtons[i] == null) continue;
             bool shown = busy ? recipes[i] == oven.Current : i == selected;
-            recipeImages[i].color = shown ? new Color(0.25f, 0.5f, 0.3f) : new Color(0.3f, 0.3f, 0.3f);
+            recipeImages[i].color = shown ? selectedColor : (oven.IsUnlocked(recipes[i]) ? normalColor : lockedColor);
             recipeButtons[i].interactable = !busy;
         }
+
+        bool locked = selected >= 0 && !oven.IsUnlocked(recipes[selected]);
+        startLabel.text = locked ? "Открыть за " + recipes[selected].unlockPrice : "Готовить";
         startButton.interactable = !busy && selected >= 0;
 
         if (busy)
@@ -143,9 +205,12 @@ public class OvenUI : MonoBehaviour
         }
         else
         {
-            info.text = selected >= 0
-                ? "Цена: " + recipes[selected].price + " монет\nВремя: " + recipes[selected].seconds + " с"
-                : "Выбери, что приготовить";
+            if (selected < 0)
+                info.text = "Выбери, что приготовить";
+            else if (locked)
+                info.text = recipes[selected].title + "\nРецепт закрыт, открыть: " + recipes[selected].unlockPrice + " монет";
+            else
+                info.text = "Цена: " + recipes[selected].price + " монет\nВремя: " + recipes[selected].seconds + " с";
             if (message != "") info.text += "\n" + message;
         }
     }
@@ -211,7 +276,7 @@ public class OvenUI : MonoBehaviour
 
     private Button MakeButton(string name, Transform parent, string label, Vector2 pos, Vector2 size, UnityEngine.Events.UnityAction onClick)
     {
-        RectTransform rt = MakeImage(name, parent, new Color(0.3f, 0.3f, 0.3f, 1f), pos, size);
+        RectTransform rt = MakeImage(name, parent, normalColor, pos, size);
         Button button = rt.gameObject.AddComponent<Button>();
         button.targetGraphic = rt.GetComponent<Image>();
         button.onClick.AddListener(onClick);

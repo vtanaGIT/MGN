@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -13,6 +14,8 @@ public class Oven : MonoBehaviour
         public GameObject food;   // префаб еды из Resources/Food
         public int price = 10;    // цена приготовления
         public float seconds = 30f;
+        public int section = 1;      // раздел (1, 2, ...); следующий открывается, когда куплены все рецепты предыдущего
+        public int unlockPrice = 0;  // цена открытия рецепта, 0 - открыт с начала
     }
 
     public Recipe[] recipes;
@@ -27,6 +30,48 @@ public class Oven : MonoBehaviour
     public bool IsReady => ready;
     public float TimeLeft => timeLeft;
     public Recipe Current => cookingIndex >= 0 ? recipes[cookingIndex] : null;
+
+    // открытые рецепты общие для всех печек (на время игры)
+    private static readonly HashSet<string> unlocked = new HashSet<string>();
+
+    private static string Key(Recipe r) => r.title + "|" + (r.food != null ? r.food.name : "");
+
+    public bool IsUnlocked(Recipe r) => r.unlockPrice <= 0 || unlocked.Contains(Key(r));
+
+    public int SectionCount
+    {
+        get
+        {
+            int max = 1;
+            if (recipes != null) foreach (Recipe r in recipes) max = Mathf.Max(max, r.section);
+            return max;
+        }
+    }
+
+    // раздел открыт, если все рецепты в предыдущих разделах куплены
+    public bool IsSectionOpen(int section)
+    {
+        if (recipes == null) return true;
+        foreach (Recipe r in recipes)
+            if (r.section < section && !IsUnlocked(r)) return false;
+        return true;
+    }
+
+    // покупка рецепта; возвращает текст ошибки или null
+    public string Unlock(int index)
+    {
+        if (recipes == null || index < 0 || index >= recipes.Length) return "Выбери рецепт";
+        Recipe recipe = recipes[index];
+        if (IsUnlocked(recipe)) return null;
+        if (!IsSectionOpen(recipe.section)) return "Раздел ещё закрыт";
+
+        Player player = Camera.main.GetComponent<Player>();
+        if (player.GetMoney() < recipe.unlockPrice) return "Не хватает денег";
+
+        player.ChangeMoney(-recipe.unlockPrice);
+        unlocked.Add(Key(recipe));
+        return null;
+    }
 
     private void Start()
     {
@@ -43,6 +88,7 @@ public class Oven : MonoBehaviour
 
         Player player = Camera.main.GetComponent<Player>();
         Recipe recipe = recipes[index];
+        if (!IsSectionOpen(recipe.section) || !IsUnlocked(recipe)) return "Рецепт закрыт";
         if (player.GetMoney() < recipe.price) return "Не хватает денег";
 
         player.ChangeMoney(-recipe.price);
