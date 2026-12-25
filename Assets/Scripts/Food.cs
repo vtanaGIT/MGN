@@ -14,7 +14,7 @@ public class Food : MonoBehaviour
     public bool CanFeed(Component monster)
     {
         Drag2D drag = monster.GetComponent<Drag2D>();
-        return drag != null && !drag.Planting
+        return drag != null && !drag.Planting && !drag.hasForcedTarget
             && monster.Level < monster.MaxLevel
             && System.Array.IndexOf(monsterTypes, monster.type) >= 0;
     }

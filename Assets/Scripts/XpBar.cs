@@ -64,7 +64,7 @@ public class XpBar : MonoBehaviour
         if (root == null) return;
 
         // пока монстра выбирают из инвентаря, полоска не нужна
-        bool visible = drag == null || !drag.Planting;
+        bool visible = drag == null || (!drag.Planting && !drag.hidden);
         root.SetActive(visible);
         if (!visible) return;
 

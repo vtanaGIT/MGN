@@ -16,6 +16,12 @@ public class Drag2D : MonoBehaviour
     public bool anyGround;          // можно ставить на любой грунт (печка)
     public bool earnsCoins = true;  // приносит ли монеты
 
+    // пока монстр занят (питомник), он идёт к заданной точке, не таскается и не зарабатывает
+    [System.NonSerialized] public bool hasForcedTarget;
+    [System.NonSerialized] public Vector3 forcedTarget;
+    [System.NonSerialized] public float forcedSpeed = 2f;
+    [System.NonSerialized] public bool hidden; // спрятан внутри питомника (для XpBar)
+
     public float RateTime;
     private float t;
 
@@ -61,13 +67,13 @@ public class Drag2D : MonoBehaviour
 
     private void OnMouseDown()
     {
-        if (Planting) return;
+        if (Planting || hasForcedTarget) return;
         offset = transform.position - GetMouseWorldPosition();
     }
 
     private void OnMouseDrag()
     {
-        if (Planting) return;
+        if (Planting || hasForcedTarget) return;
         isDragging = true;
         Vector3 p = GetMouseWorldPosition() + offset;
         p.z = -3f;
@@ -110,6 +116,13 @@ public class Drag2D : MonoBehaviour
                 }
             }
             return; // пока не посажен, монет не приносит
+        }
+
+        if (hasForcedTarget)
+        {
+            transform.position = Vector3.MoveTowards(transform.position, forcedTarget, forcedSpeed * Time.deltaTime);
+            onPlace = false;
+            return; // пока монстр занят, монет не приносит
         }
 
         if (!isDragging)

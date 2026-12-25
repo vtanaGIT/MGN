@@ -12,6 +12,7 @@ public class ComponentEditor : Editor
         SerializedProperty thresholds = serializedObject.FindProperty("xpForLevel");
 
         EditorGUILayout.PropertyField(serializedObject.FindProperty("type"));
+        EditorGUILayout.PropertyField(serializedObject.FindProperty("elements"), new GUIContent("Элементы (если пусто - берётся Type)"), true);
         EditorGUILayout.DelayedIntField(maxLevel, new GUIContent("Макс. уровень"));
         maxLevel.intValue = Mathf.Max(1, maxLevel.intValue);
         thresholds.arraySize = maxLevel.intValue - 1;

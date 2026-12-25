@@ -206,6 +206,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Component
   type: PlantStone
+  elements:
+  - Plant
+  - Stone
 --- !u!198 &4461086902694288205
 ParticleSystem:
   m_ObjectHideFlags: 0

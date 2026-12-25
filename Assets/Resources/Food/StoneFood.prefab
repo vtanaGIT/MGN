@@ -104,6 +104,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 786cc6831ff7076459aa830e0c5ed41e, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Food
-  xp: 50
+  xp: 80
   monsterTypes:
   - Stone

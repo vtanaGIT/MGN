@@ -4,6 +4,12 @@ public class Component : MonoBehaviour
 {
     public string type;
 
+    // элементы монстра (например Plant, Water). Если пусто, элементом считается type
+    [SerializeField] private string[] elements;
+    public string[] Elements => (elements != null && elements.Length > 0)
+        ? elements
+        : (string.IsNullOrEmpty(type) ? new string[0] : new[] { type });
+
     [SerializeField, Min(1)] private int maxLevel = 5;
     [SerializeField] private int[] xpForLevel = { 100, 250, 500, 1000 };
     [SerializeField, Min(0)] private int xp;
